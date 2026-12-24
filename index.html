@@ -146,11 +146,22 @@ label{color:#d4c8dc}.hint{background:#e7c77b18}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.top nav{order:3;margin:auto}}
 @media print{.top,.intro{display:none}.preview{background:none;border:0}}
 </style>
+<style>
+.page.wide{max-width:1100px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start;padding-top:20px}
+.page.wide[hidden]{display:none}
+.sheet{background:var(--b);color:var(--t);border:8px double var(--g);padding:36px 24px;text-align:center;min-height:620px;overflow-wrap:anywhere}
+.sheet h2{font:700 36px 'Cormorant Garamond','Tiro Devanagari Hindi',serif;color:var(--g);margin:8px 0 16px}
+.sheet .big{font:400 44px 'Rozha One','Kalam',serif;color:var(--g);margin:18px 0}
+.sheet p{line-height:1.8;white-space:pre-line}
+.row2{display:grid;grid-template-columns:40% 1fr;gap:10px;text-align:left;padding:7px 0;border-bottom:1px solid #8884}.row2 b{color:var(--g)}
+#bPic{margin:0 auto 14px}
+@media(max-width:800px){.page.wide{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <div id="toran" hidden></div>
 <div class="top"><div class="brand">✦ <span data-t="title"></span></div>
-<nav><button data-tab="studio" data-t="tStudio" aria-pressed="true"></button><button data-tab="plan" data-t="tPlan" aria-pressed="false"></button><button data-tab="help" data-t="tHelp" aria-pressed="false"></button></nav>
+<nav><button data-tab="studio" data-t="tStudio" aria-pressed="true"></button><button data-tab="bio" data-t="tBio" aria-pressed="false"></button><button data-tab="other" data-t="tOther" aria-pressed="false"></button><button data-tab="plan" data-t="tPlan" aria-pressed="false"></button><button data-tab="help" data-t="tHelp" aria-pressed="false"></button></nav>
 <div><button id="langBtn" class="ghost"></button> <button data-t="pdf" onclick="save('pdf')"></button></div></div>
 <div class="intro"><small data-t="eyebrow"></small>
 <h1><span data-t="h1a"></span> <em data-t="h1b"></em><br><span data-t="h1c"></span></h1>
@@ -219,6 +230,8 @@ label{color:#d4c8dc}.hint{background:#e7c77b18}
 <section class="band b4"><h2 data-t="fTitle"></h2><div class="grid" id="features"></div></section>
 <section class="band b3"><h2 data-t="cTitle"></h2><div id="party"></div></section>
 </div>
+<section class="page wide" id="bio" hidden><div class="panel"><label><span data-t="colour"></span><select id="bColour"></select></label><label><span data-t="bName"></span><input id="bName" type="text" class="hi"></label><label><span data-t="bDob"></span><input id="bDob" type="date"></label><label><span data-t="bTime"></span><input id="bTime" type="time"></label><label><span data-t="bPlace"></span><input id="bPlace" type="text" class="hi"></label><label><span data-t="bHeight"></span><input id="bHeight" type="text" class="hi"></label><label><span data-t="bEdu"></span><input id="bEdu" type="text" class="hi"></label><label><span data-t="bJob"></span><input id="bJob" type="text" class="hi"></label><label><span data-t="bReligion"></span><input id="bReligion" type="text" class="hi"></label><label><span data-t="bFather"></span><input id="bFather" type="text" class="hi"></label><label><span data-t="bMother"></span><input id="bMother" type="text" class="hi"></label><label><span data-t="bSib"></span><input id="bSib" type="text" class="hi"></label><label><span data-t="bAddr"></span><input id="bAddr" type="text" class="hi"></label><label><span data-t="bPhone"></span><input id="bPhone" type="tel"></label><label><span data-t="bAbout"></span><textarea id="bAbout" class="hi"></textarea></label><label><span data-t="bPhoto"></span><input type="file" accept="image/*" data-pic="bPic"></label><div class="actions"><button data-t="pdf" onclick="save('pdf')"></button><button data-t="png" onclick="save('png')"></button></div></div><article class="sheet" id="bioCard"><div id="bioTop"></div><div class="pic" id="bPic"></div><div id="bioBody"></div></article></section>
+<section class="page wide" id="other" hidden><div class="panel"><label><span data-t="colour"></span><select id="eColour"></select></label><label><span data-t="eType"></span><select id="eType"></select></label><label><span data-t="eWho"></span><input id="eWho" type="text" class="hi"></label><label><span data-t="eHost"></span><input id="eHost" type="text" class="hi"></label><label><span data-t="eDate"></span><input id="eDate" type="date"></label><label><span data-t="eTm"></span><input id="eTm" type="time"></label><label><span data-t="eVenue"></span><input id="eVenue" type="text" class="hi"></label><label><span data-t="eMsg"></span><textarea id="eMsg" class="hi"></textarea></label><div class="actions"><button data-t="pdf" onclick="save('pdf')"></button><button data-t="png" onclick="save('png')"></button></div></div><article class="sheet" id="evCard"></article></section>
 <section class="page" id="plan" hidden>
  <div class="panel"><h3 data-t="prog"></h3><progress id="bar" max="10" value="0"></progress><p id="pct"></p><div id="tasks"></div></div>
  <div class="panel"><h3 data-t="guests"></h3>
@@ -318,7 +331,7 @@ document.querySelectorAll('[data-pic]').forEach(input=>input.onchange=()=>{
  r.onload=()=>{const p=$(input.dataset.pic);p.style.backgroundImage=`url(${r.result})`;p.style.display='block'};r.readAsDataURL(f);
 });
 async function save(kind){
- const c=$('card'),shadow=c.style.boxShadow;c.style.boxShadow='none';
+ const c=$(!$('bio').hidden?'bioCard':!$('other').hidden?'evCard':'card'),shadow=c.style.boxShadow;c.style.boxShadow='none';
  try{
   await document.fonts.ready;
   const w=c.offsetWidth*.2646,h=c.offsetHeight*.2646+1;
@@ -443,6 +456,34 @@ const panes=[...document.querySelectorAll('.editor details')],bar=document.creat
 const openPane=n=>{panes.forEach((p,i)=>{p.hidden=i!==n;p.open=true});[...bar.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
 panes.forEach((p,i)=>{const b=document.createElement('button');b.dataset.t=p.querySelector('summary [data-t], summary[data-t]').dataset.t;b.onclick=()=>openPane(i);bar.append(b)});
 panes[0].before(bar);openPane(0);
+const L={en:{tBio:'Biodata',tOther:'Other events',colour:'Colour',bPhoto:'Photo',bio:'Marriage Biodata',bName:'Full name',bDob:'Date of birth',bTime:'Birth time',bPlace:'Birth place',bHeight:'Height',bEdu:'Education',bJob:'Occupation',bReligion:'Religion / community / gotra',bFather:'Father (name, work)',bMother:'Mother (name, work)',bSib:'Brothers and sisters',bAddr:'Address',bPhone:'Contact number',bAbout:'About me',
+ eType:'Event',eWho:'Name of person or couple',eHost:'Invited by',eDate:'Date',eTm:'Time',eVenue:'Venue',eMsg:'Message (leave empty for ready-made)',types:['Birthday','Engagement','Griha Pravesh','Anniversary','Baby Shower','Naming Ceremony','Puja / Katha','Retirement Party'],invite:'You are warmly invited to join us and share the joy.',colours:['Cream Gold','Rose','Sage','Royal Night']},
+hi:{tBio:'बायोडाटा',tOther:'अन्य कार्यक्रम',colour:'रंग',bPhoto:'फ़ोटो',bio:'विवाह बायोडाटा',bName:'पूरा नाम',bDob:'जन्म तिथि',bTime:'जन्म समय',bPlace:'जन्म स्थान',bHeight:'कद',bEdu:'शिक्षा',bJob:'व्यवसाय',bReligion:'धर्म / समाज / गोत्र',bFather:'पिता (नाम, काम)',bMother:'माता (नाम, काम)',bSib:'भाई-बहन',bAddr:'पता',bPhone:'संपर्क नंबर',bAbout:'मेरे बारे में',
+ eType:'कार्यक्रम',eWho:'व्यक्ति या दंपति का नाम',eHost:'निमंत्रक',eDate:'तारीख',eTm:'समय',eVenue:'स्थान',eMsg:'संदेश (तैयार संदेश के लिए खाली छोड़ें)',types:['जन्मदिन','सगाई','गृह प्रवेश','सालगिरह','गोद भराई','नामकरण','पूजा / कथा','सेवानिवृत्ति समारोह'],invite:'आप सादर आमंत्रित हैं। पधारकर हमारी खुशियाँ बढ़ाएँ।',colours:['क्रीम सोना','गुलाबी','हरा','शाही रात']}};
+Object.assign(T.en,L.en);Object.assign(T.hi,L.hi);
+const pal=[['#fff2d7','#8a5a16','#3f2418'],['#fff0f2','#a3345c','#4d2432'],['#eef4e9','#4d6e45','#24351f'],['#171c35','#e5c477','#f7ecd0']];
+const extraIds=['bColour','eColour',...Object.keys(L.en).filter(k=>/^[be][A-Z]/.test(k)&&$(k)&&$(k).type!=='file')];
+let X={};try{X=JSON.parse(localStorage.getItem('vivahMore'))||{}}catch(e){}
+function more(){
+ const t=T[lang],loc=lang==='hi'?'hi-IN':'en-IN',v=id=>$(id).value.trim();
+ for(const [id,names] of [['bColour',t.colours],['eColour',t.colours],['eType',t.types]]){const n=$(id).selectedIndex;$(id).replaceChildren(...names.map((x,i)=>new Option(x,i)));$(id).selectedIndex=Math.max(0,n)}
+ const date=d=>d?new Date(d+'T00:00').toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'}):'';
+ const time=d=>d?new Date('2000-01-01T'+d).toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'}):'';
+ for(const [card,sel] of [['bioCard','bColour'],['evCard','eColour']])['--b','--g','--t'].forEach((k,i)=>$(card).style.setProperty(k,pal[v(sel)][i]));
+ $('bioTop').replaceChildren(el('div','॥ श्री गणेशाय नमः ॥'),el('h2',t.bio));
+ $('bioBody').replaceChildren(...['bName','bDob','bTime','bPlace','bHeight','bEdu','bJob','bReligion','bFather','bMother','bSib','bAddr','bPhone','bAbout'].filter(v).map(id=>{const r=el('div');r.className='row2';r.append(el('b',t[id]),el('span',id==='bDob'?date(v(id)):id==='bTime'?time(v(id)):v(id)));return r}));
+ const who=el('div',v('eWho'));who.className='big';
+ const when=[date(v('eDate')),time(v('eTm'))].filter(Boolean).join(', ');
+ $('evCard').replaceChildren(el('div','✦ ❀ ✦'),el('h2',t.types[$('eType').selectedIndex]),who,el('p',v('eMsg')||t.invite),el('p',when),el('p',v('eVenue')),el('p',v('eHost')?t.eHost+': '+v('eHost'):''));
+ try{localStorage.setItem('vivahMore',JSON.stringify(Object.fromEntries(extraIds.map(i=>[i,$(i).value]))))}catch(e){}
+}
+function startMore(){
+ more();
+ for(const k in X)if($(k))$(k).value=X[k];
+ more();
+ ['bio','other'].forEach(id=>['input','change','focusout'].forEach(n=>$(id).addEventListener(n,more)));
+ $('langBtn').addEventListener('click',more);
+}
 let saved;try{saved=JSON.parse(localStorage.getItem('vivah6'))}catch(e){}
 setLang('en',true);
 if(saved){setLang(saved.lang,true);for(const k in saved.v){if(k==='type')$(k).checked=saved.v[k];else $(k).value=saved.v[k]}}
@@ -450,6 +491,7 @@ document.querySelector('.editor').addEventListener('input',e=>{if(e.target.id===
 $('langBtn').onclick=()=>{setLang(lang==='en'?'hi':'en');draw();home()};
 draw();home();
 update();
+startMore();
 </script>
 </body>
 </html>

@@ -1,836 +1,454 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17101f">
-<title>Shaadi Studio | Create Beautiful Wedding Invitations</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubh Vivah Studio | शुभ विवाह</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Playfair+Display&family=Cinzel&family=Poppins:wght@400;600&family=Kalam:wght@400;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-:root {
-  --bg:#100d16;
-  --panel:#1c1724;
-  --panel2:#251e30;
-  --gold:#e7c77b;
-  --cream:#fff8e9;
-  --muted:#b7aebe;
-  --pink:#e9a9bd;
-  --green:#9fc9ad;
-  --shadow:0 20px 60px #0006;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--bg);
-  color:#fff;
-  font-family:"DM Sans",sans-serif;
-}
-button,input,textarea,select {font:inherit}
-button {cursor:pointer}
-.topbar {
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 5%;
-  background:#100d16ed;
-  border-bottom:1px solid #ffffff12;
-  backdrop-filter:blur(18px);
-}
-.brand {display:flex;align-items:center;gap:10px}
-.brand-icon {font-size:27px}
-.brand-name {font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--gold);font-weight:700}
-.brand small {display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.top-actions {display:flex;gap:9px;align-items:center}
-.btn {
-  border:1px solid #ffffff20;
-  color:#fff;background:#ffffff0c;
-  border-radius:12px;padding:11px 16px;
-  transition:.2s;
-}
-.btn:hover {transform:translateY(-2px);background:#ffffff19}
-.btn-gold {
-  background:linear-gradient(135deg,#f3dda3,#c99a4c);
-  color:#24180b;border:0;font-weight:700;
-}
-.btn-gold:hover {background:linear-gradient(135deg,#ffe9b2,#d9a957)}
-.hero {
-  padding:65px 20px 45px;text-align:center;
-  background:
-  radial-gradient(ellipse at 50% 0%,#7b4a682e,transparent 60%),
-  radial-gradient(ellipse at 10% 70%,#a47b351b,transparent 40%);
-}
-.eyebrow {color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:700}
-.hero h1 {
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(42px,7vw,76px);
-  line-height:1;margin:18px 0;
-  font-weight:500;
-}
-.hero h1 span {color:var(--gold);font-style:italic}
-.hero p {color:var(--muted);max-width:620px;margin:0 auto;line-height:1.8}
-.features {
-  display:flex;justify-content:center;gap:25px;flex-wrap:wrap;
-  margin-top:25px;color:#d6c9d9;font-size:12px;
-}
-.features span {white-space:nowrap}
-.workspace {
-  max-width:1500px;margin:auto;padding:25px 3% 70px;
-  display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);
-  gap:25px;align-items:start;
-}
-.editor {
-  background:var(--panel);border:1px solid #ffffff12;
-  border-radius:22px;padding:22px;
-  box-shadow:var(--shadow);
-}
-.editor-heading {
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:18px;
-}
-.editor-heading h2 {font-family:"Cormorant Garamond",serif;font-size:27px;margin:0}
-.step {font-size:10px;color:var(--gold);letter-spacing:2px}
-.tabs {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
-.tab {
-  border:1px solid #ffffff17;background:#ffffff08;
-  color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;
-}
-.tab.active {background:#e7c77b20;color:var(--gold);border-color:#e7c77b70}
-.section {display:none}
-.section.active {display:block}
-.field {margin:15px 0}
-.field label {
-  display:block;font-size:11px;letter-spacing:1px;
-  text-transform:uppercase;color:#d4c8dc;margin-bottom:8px;
-}
-.field input,.field textarea,.field select {
-  width:100%;background:#110e17;border:1px solid #ffffff20;
-  color:#fff;border-radius:10px;padding:12px 13px;outline:none;
-}
-.field input:focus,.field textarea:focus,.field select:focus {
-  border-color:var(--gold);box-shadow:0 0 0 3px #e7c77b18;
-}
-.field textarea {min-height:85px;resize:vertical;line-height:1.6}
-.field input[type="color"] {height:45px;padding:5px}
-.field input[type="range"] {padding:0;accent-color:var(--gold)}
-.two {display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint {font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}
-.quick-phrases {display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-.phrase {
-  background:#ffffff0b;border:1px solid #ffffff18;color:#ead9b7;
-  padding:7px 9px;border-radius:8px;font-size:11px;
-}
-.phrase:hover {border-color:var(--gold)}
-.hindi-tools {display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.hindi-tools button {
-  background:#ffffff0c;color:#f5dca0;border:1px solid #ffffff20;
-  border-radius:7px;padding:7px 10px;font-family:"Hind",sans-serif;
-}
-.theme-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.theme {
-  padding:0;border:2px solid transparent;border-radius:12px;
-  overflow:hidden;background:#ffffff0b;color:#fff;text-align:center;
-}
-.theme.active {border-color:var(--gold)}
-.theme-swatch {height:48px}
-.theme small {display:block;padding:8px 3px;font-size:10px}
-.swatches {display:flex;gap:8px;flex-wrap:wrap}
-.swatch {
-  width:35px;height:35px;border-radius:50%;border:2px solid #fff5;
-  cursor:pointer;
-}
-.swatch.active {outline:2px solid var(--gold);outline-offset:3px}
-.preview-area {position:sticky;top:90px;min-width:0}
-.preview-top {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:0 0 15px;
-}
-.preview-top h2 {font-family:"Cormorant Garamond",serif;font-size:27px;margin:0}
-.preview-top small {color:var(--muted)}
-.preview-controls {display:flex;gap:7px;flex-wrap:wrap}
-.card-stage {
-  min-height:690px;border-radius:22px;
-  background:
-  radial-gradient(ellipse at 50% 50%,#57445c44,transparent 70%),
-  #191421;
-  border:1px solid #ffffff13;
-  display:flex;align-items:center;justify-content:center;
-  padding:30px;overflow:hidden;
-}
-.invite {
-  --paper:#fff7e9;
-  --ink:#49332e;
-  --accent:#a67a3c;
-  position:relative;
-  width:min(100%,560px);
-  min-height:640px;
-  padding:44px 38px;
-  color:var(--ink);
-  background:var(--paper);
-  text-align:center;
-  box-shadow:0 25px 70px #0008;
-  overflow:hidden;
-  font-family:"Cormorant Garamond",serif;
-  transition:.3s;
-}
-.invite:before {
-  content:"";position:absolute;inset:13px;
-  border:1px solid var(--accent);pointer-events:none;
-}
-.invite:after {
-  content:"";position:absolute;inset:19px;
-  border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
-  pointer-events:none;
-}
-.invite .ornament {font-size:32px;color:var(--accent);margin:4px}
-.invite .mini {font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
-.invite h2 {font-size:clamp(35px,5vw,52px);line-height:1.02;margin:12px 0;color:var(--ink);font-weight:500}
-.invite .names {
-  font-size:clamp(30px,4.5vw,47px);line-height:1.12;
-  color:var(--accent);margin:18px 0;font-weight:600;
-}
-.invite .amp {font-size:22px;font-style:italic}
-.invite .message {
-  font-size:17px;line-height:1.55;max-width:390px;margin:18px auto;
-}
-.invite .details {
-  margin:22px auto 0;max-width:390px;
-  border-top:1px solid color-mix(in srgb,var(--accent) 50%,transparent);
-  padding-top:17px;font-size:17px;line-height:1.6;
-}
-.invite .venue {font-weight:700}
-.invite .photo {
-  display:none;width:110px;height:110px;object-fit:cover;
-  border-radius:50%;border:3px solid var(--accent);
-  margin:15px auto 5px;
-}
-.invite .footer {margin-top:20px;font-size:12px;letter-spacing:2px;color:var(--accent)}
-.invite.hindi {font-family:"Noto Serif Devanagari","Hind",serif}
-.invite.hindi .mini {letter-spacing:1px}
-.invite.hindi .message {font-size:16px}
-.invite.hindi .details {font-size:16px}
-.invite.royal {background:#fff2d7;--ink:#542a22;--accent:#a16b25}
-.invite.rose {background:#fff0f2;--ink:#603745;--accent:#ad657c}
-.invite.midnight {background:#171c35;--ink:#f7e9c7;--accent:#e5c477}
-.invite.midnight:before {border-width:2px}
-.invite.sage {background:#edf2e7;--ink:#344b3d;--accent:#718c69}
-.invite.lavender {background:#f0eafa;--ink:#45375b;--accent:#8972b1}
-.invite.minimal {background:#fff;--ink:#242424;--accent:#8b806f}
-.invite.floral:before {border:2px dashed var(--accent)}
-.invite.modern {font-family:"DM Sans",sans-serif}
-.invite.modern h2,.invite.modern .names {font-family:"Cormorant Garamond",serif}
-.invite.modern:before {inset:18px;border-width:3px}
-.invite.modern:after {display:none}
-.invite .photo-wrap {display:none}
-.preview-note {text-align:center;color:var(--muted);font-size:11px;margin:13px 0}
-.extra-tools {
-  max-width:1450px;margin:0 auto 70px;padding:0 3%;
-}
-.extra-tools h2 {
-  font-family:"Cormorant Garamond",serif;font-size:35px;text-align:center;
-}
-.extra-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.extra-card {
-  background:var(--panel);border:1px solid #ffffff12;
-  border-radius:16px;padding:20px;
-}
-.extra-card .emoji {font-size:27px}
-.extra-card h3 {font-family:"Cormorant Garamond",serif;font-size:22px;margin:10px 0}
-.extra-card p {font-size:12px;color:var(--muted);line-height:1.7}
-footer {
-  text-align:center;padding:35px 15px;border-top:1px solid #ffffff12;
-  color:var(--muted);font-size:12px;
-}
-.toast {
-  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
-  background:#f3dda3;color:#24180b;padding:12px 20px;
-  border-radius:30px;font-weight:700;font-size:13px;
-  opacity:0;pointer-events:none;transition:.3s;z-index:99;
-}
-.toast.show {opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px) {
-  .workspace {grid-template-columns:1fr}
-  .preview-area {position:static}
-  .card-stage {min-height:unset;padding:20px}
-  .extra-grid {grid-template-columns:1fr 1fr}
-}
-@media(max-width:560px) {
-  .topbar {padding:12px 4%}
-  .brand-name {font-size:21px}
-  .top-actions .btn:not(.btn-gold) {display:none}
-  .hero {padding:45px 18px 30px}
-  .workspace {padding:15px 12px 45px}
-  .editor {padding:16px}
-  .invite {min-height:590px;padding:35px 25px}
-  .card-stage {padding:10px}
-  .two {grid-template-columns:1fr}
-  .extra-grid {grid-template-columns:1fr}
-  .preview-top {align-items:flex-start;flex-direction:column}
-}
-@media print {
-  @page {size:A4 portrait;margin:10mm}
-  body {background:white!important}
-  body * {visibility:hidden!important}
-  #invitation,#invitation * {visibility:visible!important}
-  #invitation {
-    position:absolute!important;left:50%!important;top:0!important;
-    transform:translateX(-50%)!important;
-    width:180mm!important;min-height:250mm!important;
-    box-shadow:none!important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
-}
+*{box-sizing:border-box}
+:root{--ink:#3a1020;--rani:#a3134a;--genda:#f4a000;--paper:#fffaf1;--leaf:#2f6b3c}
+body{margin:0;font-family:Poppins,'Tiro Devanagari Hindi',sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 1px 1px,#e9c98a66 1.5px,transparent 0) 0 0/24px 24px,#fbefd9}
+header{background:linear-gradient(120deg,#5c0a26,#a3134a);color:#ffe7b0;text-align:center;padding:0 12px 24px}
+#toran{display:flex;justify-content:space-between;overflow:hidden;height:64px}
+.string{width:22px;text-align:center;font-size:19px;line-height:17px;color:var(--genda);transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
+.string b{display:block;color:#6fbf6a}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+h1{font:400 clamp(30px,6vw,54px) 'Rozha One',serif;margin:6px 0}
+header p{margin:0 0 14px}
+button,.file{font:600 13px Poppins,'Tiro Devanagari Hindi',sans-serif;border:0;border-radius:30px;padding:11px 16px;cursor:pointer;background:var(--genda);color:var(--ink)}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #1673d1;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;max-width:1280px;margin:auto;padding:24px 14px}
+.editor{background:var(--paper);border:1px solid #e4c48a;border-radius:22px 22px 8px 8px;padding:14px;box-shadow:0 12px 35px #5c0a2620}
+details{border-bottom:1px solid #ecd9b4;padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:9px 0;color:var(--rani);font-size:16px}
+label{display:block;font-size:13px;margin:10px 0}
+input,textarea,select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #d9bd8c;border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input[type=color]{height:44px;padding:4px}
+input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;margin:0 8px 0 0}
+.hint{background:#fff0cc;border-radius:10px;padding:10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.swatch{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9a86b}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.preview{display:flex;flex-direction:column;align-items:center}
+#card{--bg:#6b0f2b;--gold:#f2cd7a;--txt:#fff3dc;--font:'Great Vibes';
+ width:100%;max-width:560px;position:relative;overflow:hidden;text-align:center;padding:54px 34px 44px;
+ background:var(--bg);color:var(--txt);border:9px double var(--gold);border-radius:280px 280px 14px 14px;box-shadow:0 22px 55px #3a102055}
+#card.square{border-radius:14px}
+#frame{position:absolute;inset:10px;border:1px solid var(--gold);border-radius:inherit;pointer-events:none}
+.corner{position:absolute;bottom:18px;font-size:42px;color:var(--gold)}
+.mantra{font:20px 'Tiro Devanagari Hindi';color:var(--gold);margin-top:18px}
+#card h2{font:400 46px 'Rozha One',serif;color:var(--gold);margin:14px 0}
+.name{font-family:var(--font),'Kalam',cursive;font-size:56px;color:var(--gold);line-height:1.4;overflow-wrap:anywhere}
+.fam{font-size:13px;margin:0 0 6px}
+.amp{font-size:28px;color:var(--gold)}
+#card p{line-height:1.8;white-space:pre-line}
+#photos{display:flex;justify-content:center;gap:18px;margin:14px 0}
+.pic{width:118px;height:145px;border:3px solid var(--gold);border-radius:60px 60px 10px 10px;background:center/cover;display:none}
+.events{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:8px 0;margin:18px 14px}
+.ev{margin:10px 0;line-height:1.7;font-size:14px}
+.ev strong{display:block;color:var(--gold);font-size:18px}
+#count{margin:16px;font-weight:600;font-size:18px;text-align:center}
+.petal{position:fixed;top:-30px;pointer-events:none;color:#f08a00;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){#card{padding:50px 20px 40px}.name{font-size:43px}#card h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.string,.petal{animation:none}.petal{display:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,.editor,#count,.petal{display:none}body{background:#fff}.layout{display:block;padding:0}#card{margin:auto;box-shadow:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2433;--rani:#9d4668;--genda:#e9b8c6}
+body{font-family:'DM Sans','Tiro Devanagari Hindi',sans-serif;background:radial-gradient(at 10% 5%,#f9d5df 0,transparent 40%),radial-gradient(at 90% 15%,#ded6fa 0,transparent 40%),radial-gradient(at 70% 90%,#d5ebdc 0,transparent 45%),#fdf9f6;background-attachment:fixed;min-height:100vh}
+#toran{display:none}
+header{background:none;color:var(--ink);padding:42px 12px 8px}
+h1{font:700 clamp(40px,8vw,76px)/1.05 'Cormorant Garamond','Tiro Devanagari Hindi',serif}
+nav{position:sticky;top:8px;z-index:8;display:flex;justify-content:center;gap:4px;width:max-content;max-width:95%;margin:14px auto;padding:5px;background:#ffffffd9;backdrop-filter:blur(14px);border-radius:40px;box-shadow:0 8px 30px #5a3a6a1f}
+nav button{background:none}nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+.editor,.panel{background:#ffffffbf;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:24px;box-shadow:0 20px 50px #5a3a6a17;padding:18px}
+details{border-color:#eadfe6}
+input,textarea,select{border-color:#e6dbe3;border-radius:14px}
+#card{box-shadow:0 30px 70px #5a3a6a30;border-width:1px;background-image:radial-gradient(circle at 0 100%,#e79db055,transparent 35%),radial-gradient(circle at 100% 65%,#9dbf9f44,transparent 32%)}
+#card.min{border:0;border-radius:28px}.min #frame,.min .corner{display:none}
+#card h2,.ev strong{font-family:'Cormorant Garamond','Tiro Devanagari Hindi',serif}
+.page{max-width:760px;margin:0 auto 40px;padding:0 14px}
+.page[hidden],.layout[hidden]{display:none}
+.panel{margin-bottom:18px}.panel h3{font:700 28px 'Cormorant Garamond','Tiro Devanagari Hindi',serif;margin:0 0 10px}
+progress{width:100%;height:14px;accent-color:#9d4668}
+.line{display:flex;gap:8px;align-items:center;margin:8px 0}.line span{flex:1}.line input{margin:0}
+.line input[type=checkbox]{flex:none}
+@media print{nav,.page{display:none}}
+</style>
+<style>
+html{scroll-behavior:smooth}
+.hero{text-align:center;margin:6px 0 10px}.hero button{margin:5px;padding:14px 24px}
+.band{padding:70px 16px;text-align:center}
+.band h2{font:700 clamp(32px,5vw,52px) 'Cormorant Garamond','Tiro Devanagari Hindi',serif;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;max-width:1100px;margin:auto}
+.b1{background:linear-gradient(160deg,#fde2e8,#efe5ff)}.b2{background:linear-gradient(160deg,#dff1e6,#fff3d9)}.b3{background:#2d2140;color:#fff}
+.sample{height:310px;border-radius:140px 140px 18px 18px;padding:62px 14px 14px;background:var(--b);color:var(--t);border:1px solid var(--g);outline:1px solid var(--g);outline-offset:-10px;box-shadow:0 18px 35px #3a204022;transition:transform .25s;display:block;width:100%}
+.sample:hover,.sample:focus-visible{transform:translateY(-10px) rotate(-2deg)}
+.sample.square,.sample.min{border-radius:22px}.sample.min{outline:0;border:0}
+.sample i,.sample b,.sample span{display:block;font-style:normal}
+.sample i{font-size:34px;color:var(--g)}.sample b{font:400 36px var(--f),cursive;color:var(--g);margin:18px 0}
+.step{background:#ffffffb8;border-radius:24px;padding:26px;font-size:16px;line-height:1.7}.step i{font-size:44px;font-style:normal;display:block}
+.b3 button{margin:6px;font-size:16px;padding:16px 26px;background:var(--c)}
+@media print{.band,.hero{display:none}}
+</style>
+<style>
+.petal{z-index:30}
+#show{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle,#4a2455,#160b22);padding:80px 14px 40px;text-align:center;color:#fff}
+#env{width:min(340px,90vw);height:230px;margin:12vh auto 24px;display:block;position:relative;border:0;border-radius:14px;background:linear-gradient(160deg,#f8d7c4,#e9a9b8);box-shadow:0 25px 70px #0008;padding:0}
+#env:before{content:"";position:absolute;inset:0 0 40% 0;background:#d98ba2;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;left:calc(50% - 34px);top:105px;width:68px;height:68px;border-radius:50%;background:#8e1f3f;color:#ffe2a8;font-size:32px;line-height:68px;box-shadow:0 4px 12px #0006}
+#env.open{animation:open .8s forwards}
+@keyframes open{to{transform:scale(1.5) rotateX(80deg);opacity:0}}
+#inside #card{margin:0 auto;animation:rise 1s}
+@keyframes rise{from{transform:translateY(80px) scale(.9);opacity:0}}
+#scratch{position:relative;width:min(340px,90vw);margin:24px auto;border-radius:18px;background:#fff8ec;color:#5a1030;padding:28px 12px;font-weight:600;line-height:1.8;overflow:hidden}
+#scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.tools{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+@media(prefers-reduced-motion:reduce){#env.open,#inside #card{animation-duration:.01s}}
+@media print{#show{display:none}}
+</style>
+<style>
+header{background:radial-gradient(ellipse at 50% 0,#8a4a78,transparent 65%),linear-gradient(#221430,#100d16);color:#fff8e9;padding:64px 16px 30px;border-radius:0 0 50% 50%/0 0 44px 44px}
+h1{color:#f3dda3}header p{max-width:620px;margin:14px auto;line-height:1.8;font-size:17px}
+.hero{background:#171020;margin:0;padding:18px 10px 24px}.hero button{background:linear-gradient(135deg,#f9e7ae,#d3a04f)}
+.b4{background:#171020;color:#fff}.b4 .step{background:#ffffff12;border:1px solid #e7c77b55}
+footer{background:#100d16;color:#e7c77b;text-align:center;padding:40px 14px;font:600 24px 'Cormorant Garamond','Tiro Devanagari Hindi',serif}
+@media print{footer{display:none}}
+</style>
+<style>
+body{background:#100d16;color:#fff}
+.top{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 5%;background:#100d16ed;border-bottom:1px solid #ffffff14}
+.brand{font:700 25px 'Cormorant Garamond','Tiro Devanagari Hindi',serif;color:#e7c77b}
+nav{position:static;margin:0;background:#ffffff0c;box-shadow:none}nav button{color:#d4c8dc}nav button[aria-pressed=true]{background:#e7c77b;color:#24180b}
+button{border-radius:12px;background:linear-gradient(135deg,#f3dda3,#c99a4c);color:#24180b}
+nav button{background:none}.ghost{background:#ffffff0f;color:#fff;border:1px solid #ffffff30}
+.intro{text-align:center;padding:65px 18px 40px;background:radial-gradient(ellipse at 50% 0,#7b4a6855,transparent 60%),radial-gradient(ellipse at 10% 70%,#a47b3522,transparent 40%)}
+.intro small{color:#e7c77b;font-weight:700}
+.intro h1{font:500 clamp(42px,7vw,76px)/1.05 'Cormorant Garamond','Tiro Devanagari Hindi',serif;color:#fff;margin:18px 0}.intro em{color:#e7c77b}
+.intro p{color:#b7aebe;max-width:620px;margin:0 auto 24px;line-height:1.8}
+.layout{max-width:1500px;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}
+.editor,.panel{background:#1c1724;border:1px solid #ffffff14;color:#fff;box-shadow:0 20px 60px #0006}
+input,select,textarea{background:#110e17;color:#fff;border:1px solid #ffffff24;border-radius:10px}
+label{color:#d4c8dc}.hint{background:#e7c77b18}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.tabs button{background:#ffffff0a;color:#b7aebe;border:1px solid #ffffff20}
+.tabs button[aria-pressed=true]{color:#e7c77b;border-color:#e7c77b;background:#e7c77b20}
+.editor details{border:0}.editor summary{display:none}
+.preview{background:radial-gradient(ellipse,#57445c55,transparent 70%),#191421;border:1px solid #ffffff14;border-radius:22px;padding:30px 14px}
+#card.square{border-radius:4px}#card{border-width:1px}#frame{inset:13px}.corner{font-size:28px}
+.band{color:#2d2433}.b3,.b4{color:#fff}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.top nav{order:3;margin:auto}}
+@media print{.top,.intro{display:none}.preview{background:none;border:0}}
 </style>
 </head>
-
 <body>
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-icon">✦</span>
-    <div>
-      <div class="brand-name">Shaadi Studio</div>
-      <small>YOUR CELEBRATION, YOUR DESIGN</small>
-    </div>
-  </div>
-  <div class="top-actions">
-    <button class="btn" onclick="resetAll()">↺ Reset</button>
-    <button class="btn btn-gold" onclick="downloadCard()">↓ Save Card</button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="eyebrow">A LITTLE MAGIC FOR YOUR BIG DAY</div>
-  <h1>Design your <span>dream</span><br>wedding invitation.</h1>
-  <p>Create a beautiful wedding invitation in minutes. Choose your style, add your details, write in Hindi or English, and share your happiness with everyone.</p>
-  <div class="features">
-    <span>✦ Easy to use</span>
-    <span>✦ Hindi + English</span>
-    <span>✦ Free designs</span>
-    <span>✦ Print ready</span>
-  </div>
-</section>
-
-<main class="workspace">
-  <section class="editor">
-    <div class="editor-heading">
-      <h2>Create your card</h2>
-      <span class="step">YOUR DESIGN STUDIO</span>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" data-tab="details">✎ Details</button>
-      <button class="tab" data-tab="language">अ भाषा</button>
-      <button class="tab" data-tab="design">✦ Design</button>
-      <button class="tab" data-tab="photo">▧ Photo</button>
-      <button class="tab" data-tab="extras">＋ Extras</button>
-    </div>
-
-    <div class="section active" id="details">
-      <div class="field">
-        <label>Groom's name / दूल्हे का नाम</label>
-        <input id="groom" value="Aarav" placeholder="Enter groom's name">
-      </div>
-      <div class="field">
-        <label>Bride's name / दुल्हन का नाम</label>
-        <input id="bride" value="Ananya" placeholder="Enter bride's name">
-      </div>
-      <div class="field">
-        <label>Invitation heading</label>
-        <input id="heading" value="Wedding Invitation" placeholder="Wedding Invitation">
-      </div>
-      <div class="field">
-        <label>Invitation message</label>
-        <textarea id="message">Together with our families, we invite you to celebrate the beginning of our forever.</textarea>
-        <div class="quick-phrases">
-          <button class="phrase" onclick="setMessage('With love and blessings, we invite you to join our wedding celebration.')">English message</button>
-          <button class="phrase" onclick="setMessage('सप्रेम आमंत्रण। हमारे विवाह के शुभ अवसर पर आप सपरिवार सादर आमंत्रित हैं।')">हिंदी संदेश</button>
-          <button class="phrase" onclick="setMessage('आपकी उपस्थिति और आशीर्वाद हमारे लिए अनमोल होंगे। कृपया पधारकर हमें अनुग्रहित करें।')">आशीर्वाद संदेश</button>
-        </div>
-      </div>
-      <div class="two">
-        <div class="field">
-          <label>Wedding date</label>
-          <input id="date" type="date">
-        </div>
-        <div class="field">
-          <label>Wedding time</label>
-          <input id="time" type="time" value="19:00">
-        </div>
-      </div>
-      <div class="field">
-        <label>Venue / विवाह स्थल</label>
-        <input id="venue" value="The Grand Celebration Palace" placeholder="Venue name">
-      </div>
-      <div class="field">
-        <label>Full address</label>
-        <textarea id="address" placeholder="Enter complete address">Varanasi, Uttar Pradesh, India</textarea>
-      </div>
-      <div class="field">
-        <label>Family names / परिवार</label>
-        <input id="family" value="With the blessings of our families" placeholder="Family names">
-      </div>
-    </div>
-
-    <div class="section" id="language">
-      <div class="field">
-        <label>Card language / कार्ड की भाषा</label>
-        <select id="languageMode">
-          <option value="en">English</option>
-          <option value="hi">हिन्दी (Hindi)</option>
-          <option value="mix">हिन्दी + English</option>
-        </select>
-        <p class="hint">Choose the language for the invitation card. You can also type Hindi directly into the text fields.</p>
-      </div>
-      <div class="field">
-        <label>Hindi typing helper / हिंदी टाइपिंग</label>
-        <textarea id="hindiInput" placeholder="यहाँ अपना हिंदी संदेश लिखें..."></textarea>
-        <div class="hindi-tools">
-          <button onclick="insertHindi('सादर आमंत्रण')">सादर आमंत्रण</button>
-          <button onclick="insertHindi('शुभ विवाह')">शुभ विवाह</button>
-          <button onclick="insertHindi('हार्दिक स्वागत')">हार्दिक स्वागत</button>
-          <button onclick="insertHindi('सपरिवार पधारें')">सपरिवार पधारें</button>
-          <button onclick="insertHindi('शुभाशीर्वाद')">शुभाशीर्वाद</button>
-        </div>
-        <p class="hint">Write or paste Hindi here, then press the button to use it as your invitation message.</p>
-        <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="useHindi()">Use this Hindi message</button>
-      </div>
-      <div class="field">
-        <label>Ready-made Hindi invitations</label>
-        <div class="quick-phrases">
-          <button class="phrase" onclick="setMessage('सप्रेम निमंत्रण। हमारे परिवार के इस शुभ अवसर पर आपकी उपस्थिति सादर प्रार्थनीय है।')">सप्रेम निमंत्रण</button>
-          <button class="phrase" onclick="setMessage('दो दिलों के मिलन और नए जीवन की शुरुआत के इस पावन अवसर पर आप सपरिवार आमंत्रित हैं।')">विवाह संदेश</button>
-          <button class="phrase" onclick="setMessage('आपका स्नेह, आशीर्वाद और शुभकामनाएँ हमारे लिए सबसे बड़ा उपहार हैं।')">आशीर्वाद</button>
-          <button class="phrase" onclick="setMessage('कृपया पधारकर नवदंपति को अपना आशीर्वाद प्रदान करें।')">नवदंपति संदेश</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Hindi typing tip</label>
-        <p class="hint">On many phones, enable the Hindi keyboard in your keyboard settings. On a computer, you can use the Hindi input keyboard or Google Input Tools. You can paste Hindi text directly into this editor.</p>
-      </div>
-    </div>
-
-    <div class="section" id="design">
-      <div class="field">
-        <label>Choose a theme</label>
-        <div class="theme-grid">
-          <button class="theme active" data-theme="royal"><div class="theme-swatch" style="background:#fff2d7"></div><small>Royal Gold</small></button>
-          <button class="theme" data-theme="rose"><div class="theme-swatch" style="background:#fff0f2"></div><small>Rose Romance</small></button>
-          <button class="theme" data-theme="midnight"><div class="theme-swatch" style="background:#171c35"></div><small>Midnight</small></button>
-          <button class="theme" data-theme="sage"><div class="theme-swatch" style="background:#edf2e7"></div><small>Sage Garden</small></button>
-          <button class="theme" data-theme="lavender"><div class="theme-swatch" style="background:#f0eafa"></div><small>Lavender</small></button>
-          <button class="theme" data-theme="minimal"><div class="theme-swatch" style="background:#fff;border:1px solid #ddd"></div><small>Minimal</small></button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Decoration style</label>
-        <select id="decoration">
-          <option value="✦">Golden stars ✦</option>
-          <option value="❀">Flowers ❀</option>
-          <option value="♡">Romantic hearts ♡</option>
-          <option value="❋">Traditional ❋</option>
-          <option value="ॐ">ॐ Traditional Hindi</option>
-          <option value="✧">Minimal ✧</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Card font</label>
-        <select id="fontStyle">
-          <option value="classic">Elegant serif</option>
-          <option value="modern">Modern</option>
-          <option value="hindi">Hindi serif</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Card background colour</label>
-        <input type="color" id="customBg" value="#fff2d7">
-      </div>
-      <div class="field">
-        <label>Text colour</label>
-        <input type="color" id="customInk" value="#542a22">
-      </div>
-      <div class="field">
-        <label>Accent colour</label>
-        <input type="color" id="customAccent" value="#a16b25">
-      </div>
-      <div class="field">
-        <label>Card size</label>
-        <input type="range" id="cardSize" min="90" max="110" value="100">
-        <p class="hint">Adjust the preview size.</p>
-      </div>
-    </div>
-
-    <div class="section" id="photo">
-      <div class="field">
-        <label>Add couple photo</label>
-        <input id="photoUpload" type="file" accept="image/*">
-        <p class="hint">Choose a photo from your device. It is displayed in your browser preview.</p>
-      </div>
-      <div class="field">
-        <button class="btn" onclick="removePhoto()">Remove photo</button>
-      </div>
-      <div class="field">
-        <label>Photo position</label>
-        <select id="photoShape">
-          <option value="circle">Round photo</option>
-          <option value="square">Square photo</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="section" id="extras">
-      <div class="field">
-        <label>Extra event details</label>
-        <textarea id="extra" placeholder="Mehendi: 10 January, 4 PM&#10;Sangeet: 11 January, 7 PM&#10;Reception: 13 January, 8 PM"></textarea>
-      </div>
-      <div class="field">
-        <label>RSVP contact</label>
-        <input id="rsvp" placeholder="Phone number or contact name">
-      </div>
-      <div class="field">
-        <label>Footer message</label>
-        <input id="footerText" value="WE WOULD LOVE TO CELEBRATE WITH YOU">
-      </div>
-      <div class="field">
-        <label>Show family message</label>
-        <select id="showFamily">
-          <option value="yes">Show</option>
-          <option value="no">Hide</option>
-        </select>
-      </div>
-      <div class="field">
-        <button class="btn" style="width:100%" onclick="saveDraft()">Save my design on this device</button>
-        <p class="hint">Your draft is saved in this browser on this device.</p>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:9px;margin-top:20px">
-      <button class="btn" style="flex:1" onclick="resetAll()">Reset</button>
-      <button class="btn btn-gold" style="flex:1" onclick="downloadCard()">Download / Print</button>
-    </div>
-  </section>
-
-  <section class="preview-area">
-    <div class="preview-top">
-      <div>
-        <h2>Your live preview</h2>
-        <small>Every change appears here instantly.</small>
-      </div>
-      <div class="preview-controls">
-        <button class="btn" onclick="copyInvitation()">Copy text</button>
-        <button class="btn btn-gold" onclick="shareWhatsApp()">WhatsApp</button>
-      </div>
-    </div>
-
-    <div class="card-stage">
-      <article class="invite royal" id="invitation">
-        <div class="ornament" id="ornament">✦</div>
-        <div class="mini" id="familyPreview">With the blessings of our families</div>
-        <h2 id="headingPreview">Wedding Invitation</h2>
-        <div class="message" id="messagePreview">Together with our families, we invite you to celebrate the beginning of our forever.</div>
-        <img id="couplePhoto" class="photo" alt="Couple photo">
-        <div class="mini" id="inviteLine">TOGETHER WITH LOVE</div>
-        <div class="names">
-          <span id="groomPreview">Aarav</span>
-          <div class="amp">&</div>
-          <span id="bridePreview">Ananya</span>
-        </div>
-        <div class="details">
-          <div id="datePreview">Your wedding date</div>
-          <div id="timePreview">7:00 PM</div>
-          <div class="venue" id="venuePreview">The Grand Celebration Palace</div>
-          <div id="addressPreview">Varanasi, Uttar Pradesh, India</div>
-          <div id="extraPreview"></div>
-          <div id="rsvpPreview"></div>
-        </div>
-        <div class="footer" id="footerPreview">WE WOULD LOVE TO CELEBRATE WITH YOU</div>
-        <div class="ornament" style="margin-top:12px" id="bottomOrnament">✦</div>
-      </article>
-    </div>
-    <p class="preview-note">Tip: On a computer, use Print and choose “Save as PDF”.</p>
-  </section>
+<div id="toran" hidden></div>
+<div class="top"><div class="brand">✦ <span data-t="title"></span></div>
+<nav><button data-tab="studio" data-t="tStudio" aria-pressed="true"></button><button data-tab="plan" data-t="tPlan" aria-pressed="false"></button><button data-tab="help" data-t="tHelp" aria-pressed="false"></button></nav>
+<div><button id="langBtn" class="ghost"></button> <button data-t="pdf" onclick="save('pdf')"></button></div></div>
+<div class="intro"><small data-t="eyebrow"></small>
+<h1><span data-t="h1a"></span> <em data-t="h1b"></em><br><span data-t="h1c"></span></h1>
+<p data-t="sub"></p>
+<button data-t="goGallery" onclick="document.querySelector('[data-tab=studio]').click();$('gallery').scrollIntoView()"></button> <button class="ghost" data-t="guest" onclick="guest()"></button></div>
+<main class="layout" id="studio">
+<div class="editor">
+ <label class="hint"><input type="checkbox" id="type"><span data-t="typing"></span></label>
+ <details open><summary data-t="s1"></summary>
+  <label><span data-t="groom"></span><input id="groom" class="hi"></label>
+  <label><span data-t="bride"></span><input id="bride" class="hi"></label>
+  <label><span data-t="gf"></span><input id="gf" class="hi"></label>
+  <label><span data-t="bf"></span><input id="bf" class="hi"></label>
+  <label><span data-t="heading"></span><input id="heading" class="hi"></label>
+  <label><span data-t="msg"></span><textarea id="message" class="hi" rows="3"></textarea></label>
+  <label><span data-t="ready"></span><select id="ready"></select></label>
+  <label><span data-t="mantra"></span><select id="mantra">
+   <option>॥ श्री गणेशाय नमः ॥</option><option>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।
+निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</option><option>ੴ</option><option>بِسْمِ ٱللَّٰهِ</option><option>✝</option><option value="">—</option></select></label>
+ </details>
+ <details><summary data-t="s2"></summary>
+  <div id="evInputs"></div>
+  <label><span data-t="venue"></span><input id="venue" class="hi"></label>
+  <label><span data-t="extra"></span><textarea id="extra" class="hi"></textarea></label>
+  <label><span data-t="rsvpL"></span><input id="rsvp"></label>
+ </details>
+ <details><summary data-t="s3"></summary>
+  <div class="row" id="themes"></div>
+  <label><span data-t="bg"></span><input type="color" id="bg" value="#fff2d7"></label>
+  <label><span data-t="gold"></span><input type="color" id="gold" value="#a16b25"></label>
+  <label><span data-t="txt"></span><input type="color" id="txt" value="#542a22"></label>
+  <label><span data-t="font"></span><select id="font"><option>Cormorant Garamond</option><option>Great Vibes</option><option>Parisienne</option><option>Playfair Display</option><option>Cinzel</option><option>Kalam</option><option>Rozha One</option></select></label>
+  <label><span data-t="shape"></span><select id="shape"><option value="square" selected>Classic / क्लासिक</option><option value="arch">Arch / मेहराब</option><option value="min">Minimal / सादा</option></select></label>
+  <label><span data-t="decor"></span><select id="decor"><option>❀</option><option>✿</option><option>❦</option><option>✦</option><option value="">—</option></select></label>
+  <label><span data-t="gp"></span><input type="file" accept="image/*" data-pic="p1"></label>
+  <label><span data-t="bp"></span><input type="file" accept="image/*" data-pic="p2"></label>
+ </details>
+ <div class="actions">
+  <button data-t="pdf" onclick="save('pdf')"></button><button data-t="png" onclick="save('png')"></button>
+  <button data-t="print" onclick="print()"></button><button data-t="wa" onclick="share()"></button>
+  <button data-t="status" onclick="status916()"></button><button data-t="copy" onclick="copyText(this)"></button>
+  <button data-t="petals" onclick="petals()"></button><button data-t="reset" onclick="reset()"></button>
+ </div>
+</div>
+<div class="preview">
+ <article id="card">
+  <div id="frame"></div>
+  <div class="mantra" id="oMantra"></div>
+  <h2 id="oHeading"></h2>
+  <div id="photos"><div class="pic" id="p1"></div><div class="pic" id="p2"></div></div>
+  <div class="name" id="oGroom"></div><div class="fam" id="oGf"></div>
+  <div class="amp" data-t="weds"></div>
+  <div class="name" id="oBride"></div><div class="fam" id="oBf"></div>
+  <p id="oMessage"></p>
+  <div class="events" id="oEvents"></div>
+  <p id="oVenue"></p><p id="oExtra"></p><p id="oRsvp"></p>
+  <p data-t="welcome"></p>
+  <span class="corner" style="left:20px"></span><span class="corner" style="right:20px"></span>
+ </article>
+ <div id="count"></div>
+</div>
 </main>
-
-<section class="extra-tools">
-  <h2>Make every detail special.</h2>
-  <div class="extra-grid">
-    <div class="extra-card">
-      <div class="emoji">🌸</div>
-      <h3>Beautiful designs</h3>
-      <p>Choose elegant, romantic, traditional, minimal and modern invitation styles.</p>
-    </div>
-    <div class="extra-card">
-      <div class="emoji">अ</div>
-      <h3>Hindi friendly</h3>
-      <p>Write your invitation in Hindi, English or a mixture of both languages.</p>
-    </div>
-    <div class="extra-card">
-      <div class="emoji">📱</div>
-      <h3>Easy sharing</h3>
-      <p>Share your invitation message through WhatsApp or print your card.</p>
-    </div>
-    <div class="extra-card">
-      <div class="emoji">🎨</div>
-      <h3>Your own colours</h3>
-      <p>Pick background, text and accent colours to make your own design.</p>
-    </div>
-    <div class="extra-card">
-      <div class="emoji">📷</div>
-      <h3>Add your memories</h3>
-      <p>Upload a couple photo and make the invitation more personal.</p>
-    </div>
-    <div class="extra-card">
-      <div class="emoji">💾</div>
-      <h3>Save your work</h3>
-      <p>Keep your draft in your browser and continue editing it later on this device.</p>
-    </div>
-  </div>
+<div id="home">
+<section class="band b1" id="gallery"><h2 data-t="gTitle"></h2><div class="grid" id="samples"></div></section>
+<section class="band b2"><h2 data-t="hTitle"></h2><div class="grid" id="steps"></div></section>
+<section class="band b4"><h2 data-t="fTitle"></h2><div class="grid" id="features"></div></section>
+<section class="band b3"><h2 data-t="cTitle"></h2><div id="party"></div></section>
+</div>
+<section class="page" id="plan" hidden>
+ <div class="panel"><h3 data-t="prog"></h3><progress id="bar" max="10" value="0"></progress><p id="pct"></p><div id="tasks"></div></div>
+ <div class="panel"><h3 data-t="guests"></h3>
+  <div class="line"><input id="gName" class="hi"><input id="gNum" type="number" min="1" value="1" style="width:80px"><button id="gAdd" data-t="add"></button></div>
+  <div id="gList"></div><p id="gTotal"></p></div>
+ <div class="panel"><h3 data-t="budget"></h3><label><span data-t="total"></span><input id="bTotal" type="number" min="0"></label>
+  <div class="line"><input id="eName" class="hi"><input id="eAmt" type="number" min="0" style="width:110px"><button id="eAdd" data-t="add"></button></div>
+  <div id="eList"></div><p id="eSum"></p></div>
 </section>
-
-<footer>
-  <div style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:25px">Shaadi Studio ✦</div>
-  Made with love for your special moments.<br>
-  <span style="display:block;margin-top:9px">Create • Celebrate • Share</span>
-</footer>
-
-<div class="toast" id="toast">Done!</div>
-
+<section class="page" id="help" hidden><div class="panel"><h3 data-t="tHelp"></h3><div id="faq"></div></div></section>
+<footer data-t="foot"></footer>
 <script>
-const $ = id => document.getElementById(id);
-
-const fields = [
-  "groom","bride","heading","message","date","time","venue",
-  "address","family","languageMode","decoration","fontStyle",
-  "customBg","customInk","customAccent","cardSize","photoShape",
-  "extra","rsvp","footerText","showFamily"
-];
-
-function toast(text) {
-  $("toast").textContent = text;
-  $("toast").classList.add("show");
-  setTimeout(() => $("toast").classList.remove("show"), 2300);
+const $=id=>document.getElementById(id);
+const T={
+en:{title:'Shubh Vivah Studio',sub:'Make your wedding invitation in minutes',btn:'हिन्दी में देखें',typing:'Type in Hindi: write "shaadi", press space, get शादी',s1:'Couple and family',s2:'Events and venue',s3:'Design and photos',groom:'Groom’s name',bride:'Bride’s name',gf:'Groom’s parents',bf:'Bride’s parents',heading:'Heading',msg:'Your message',ready:'Ready-made messages',mantra:'Blessing on top',venue:'Venue',extra:'Other details',bg:'Background',gold:'Accent',txt:'Text',font:'Name font',shape:'Card shape',decor:'Corner flower',gp:'Groom’s photo',bp:'Bride’s photo',pdf:'Download PDF',png:'Download image',print:'Print',wa:'Share on WhatsApp',petals:'Shower petals',reset:'Start again',weds:'weds',welcome:'We look forward to celebrating with you',date:'date',time:'time',days:'days to go until the wedding',today:'The wedding is today!',sure:'Clear everything and start again?',fail:'Could not create the file. Check your internet, or use Print.',
+ d:{groom:'Rahul',bride:'Priya',heading:'Wedding Invitation',venue:'Royal Palace, Varanasi'},
+ ev:['Haldi','Mehendi','Sangeet','Wedding','Reception'],
+ m:['Together with our families, we invite you to celebrate the beginning of our forever.','With the blessings of our elders, we request the honour of your presence.','Two hearts, two families, one beautiful journey. Come celebrate with us!']},
+hi:{title:'शुभ विवाह स्टूडियो',sub:'मिनटों में अपना विवाह निमंत्रण बनाइए',btn:'View in English',typing:'हिन्दी में लिखें: "shaadi" लिखकर स्पेस दबाएँ, शादी बनेगा',s1:'वर-वधू और परिवार',s2:'कार्यक्रम और स्थान',s3:'सजावट और फ़ोटो',groom:'वर का नाम',bride:'वधू का नाम',gf:'वर के माता-पिता',bf:'वधू के माता-पिता',heading:'शीर्षक',msg:'आपका संदेश',ready:'तैयार संदेश',mantra:'ऊपर का मंगल वाक्य',venue:'विवाह स्थल',extra:'अन्य जानकारी',bg:'पृष्ठभूमि रंग',gold:'सजावट रंग',txt:'अक्षर रंग',font:'नाम का फ़ॉन्ट',shape:'कार्ड का आकार',decor:'कोने का फूल',gp:'वर की फ़ोटो',bp:'वधू की फ़ोटो',pdf:'PDF डाउनलोड',png:'फ़ोटो डाउनलोड',print:'प्रिंट करें',wa:'WhatsApp पर भेजें',petals:'फूल बरसाएँ',reset:'दोबारा शुरू करें',weds:'संग',welcome:'आपके आगमन की प्रतीक्षा में',date:'तारीख',time:'समय',days:'दिन बाद शुभ विवाह',today:'आज शुभ विवाह है!',sure:'सब मिटाकर दोबारा शुरू करें?',fail:'फ़ाइल नहीं बन सकी। इंटरनेट जाँचें या प्रिंट करें।',
+ d:{groom:'राहुल',bride:'प्रिया',heading:'शुभ विवाह',venue:'रॉयल पैलेस, वाराणसी'},
+ ev:['हल्दी','मेहंदी','संगीत','विवाह','प्रीतिभोज'],
+ m:['हमारे परिवार के इस मंगल अवसर पर आप सपरिवार सादर आमंत्रित हैं।','बड़ों के आशीर्वाद से, आपकी गरिमामयी उपस्थिति प्रार्थनीय है।','दो दिल, दो परिवार, एक सुंदर सफ़र। खुशियों में शामिल होने ज़रूर आइए!']}};
+let lang='en';
+const ids=['groom','bride','gf','bf','heading','message','mantra','venue','extra','rsvp','bg','gold','txt','font','shape','decor','type'];
+for(let i=0;i<5;i++){
+ $('evInputs').insertAdjacentHTML('beforeend',`<label><span class="evn"></span> — <span data-t="date"></span><input type="date" id="d${i}"></label><label><span data-t="time"></span><input type="time" id="t${i}"></label>`);
+ ids.push('d'+i,'t'+i);
 }
-
-function setMessage(text) {
-  $("message").value = text;
-  update();
+function setLang(l,fill){
+ const old=T[lang];lang=l;const t=T[l];document.documentElement.lang=l;
+ for(const k in t.d)if(fill||$(k).value===old.d[k])$(k).value=t.d[k];
+ if(fill||old.m.includes($('message').value))$('message').value=t.m[Math.max(0,old.m.indexOf($('message').value))];
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.querySelectorAll('.evn').forEach((e,i)=>e.textContent=t.ev[i]);
+ $('langBtn').textContent=t.btn;
+ $('ready').replaceChildren(new Option('—',''),...t.m.map(m=>new Option(m,m)));
+ update();
 }
-
-function insertHindi(text) {
-  const box = $("hindiInput");
-  box.value += (box.value ? " " : "") + text;
+function update(){
+ const t=T[lang],v=id=>$(id).value,loc=lang==='hi'?'hi-IN':'en-IN';
+ for(const [o,i] of [['oGroom','groom'],['oBride','bride'],['oHeading','heading'],['oMessage','message'],['oVenue','venue'],['oExtra','extra'],['oMantra','mantra'],['oGf','gf'],['oBf','bf']])$(o).textContent=v(i);
+ $('oEvents').replaceChildren();
+ t.ev.forEach((name,i)=>{
+  const d=v('d'+i),tm=v('t'+i);if(!d&&!tm)return;
+  const box=document.createElement('div'),h=document.createElement('strong');box.className='ev';h.textContent=name;
+  const parts=[];
+  if(d)parts.push(new Date(d+'T00:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+  if(tm)parts.push(new Date('2000-01-01T'+tm).toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'}));
+  box.append(h,parts.join(', '));$('oEvents').append(box);
+ });
+ $('oEvents').style.display=$('oEvents').children.length?'':'none';
+ const c=$('card');
+ ['bg','gold','txt'].forEach(k=>c.style.setProperty('--'+k,v(k)));
+ c.style.setProperty('--font',`'${v('font')}'`);
+ c.classList.toggle('square',v('shape')==='square');c.classList.toggle('min',v('shape')==='min');
+ document.querySelectorAll('.corner').forEach(e=>e.textContent=v('decor'));
+ let msg='';
+ if(v('d3')){const n=Math.round((new Date(v('d3')+'T00:00')-new Date().setHours(0,0,0,0))/864e5);if(n>0)msg=n+' '+t.days;else if(n===0)msg=t.today}
+ $('count').textContent=msg;
+ $('oRsvp').textContent=v('rsvp')?'RSVP: '+v('rsvp'):'';
+ try{localStorage.setItem('vivah6',JSON.stringify({lang,v:Object.fromEntries(ids.map(i=>[i,i==='type'?$(i).checked:v(i)]))}))}catch(e){}
 }
-
-function useHindi() {
-  if (!$("hindiInput").value.trim()) {
-    toast("पहले हिंदी संदेश लिखें");
-    return;
-  }
-  $("message").value = $("hindiInput").value;
-  $("languageMode").value = "hi";
-  update();
-  toast("हिंदी संदेश जोड़ दिया गया!");
+/* Offline phonetic Hindi typing */
+const C={ksh:'क्ष',chh:'छ',gy:'ज्ञ',kh:'ख',gh:'घ',ch:'च',jh:'झ',Th:'ठ',Dh:'ढ',th:'थ',dh:'ध',ph:'फ',bh:'भ',Sh:'ष',sh:'श',k:'क',g:'ग',j:'ज',T:'ट',D:'ड',N:'ण',t:'त',d:'द',n:'न',p:'प',f:'फ़',b:'ब',m:'म',y:'य',r:'र',l:'ल',v:'व',w:'व',s:'स',h:'ह',z:'ज़',q:'क़'};
+const V={aa:['आ','ा'],ai:['ऐ','ै'],au:['औ','ौ'],ee:['ई','ी'],ii:['ई','ी'],oo:['ऊ','ू'],uu:['ऊ','ू'],a:['अ',''],i:['इ','ि'],u:['उ','ु'],e:['ए','े'],o:['ओ','ो']};
+const re=new RegExp([...Object.keys(C),...Object.keys(V)].sort((a,b)=>b.length-a.length).join('|')+'|.','g');
+function hindi(word){
+ const p=word.replace(/[A-Z]/g,c=>'TDNS'.includes(c)?c:c.toLowerCase()).match(re)||[];
+ let out='',cons=false;
+ p.forEach((x,i)=>{
+  const next=p[i+1],last=i===p.length-1;
+  if(x==='n'&&!cons&&i&&C[next]&&!['n','m','y','h'].includes(next)){out+='ं';return}
+  if(C[x]){if(cons)out+='्';out+=C[x];cons=true}
+  else if(V[x]){
+   let m=V[x][cons?1:0];
+   if(last&&cons&&x==='a'&&p.length>2)m='ा';
+   if(last&&cons&&x==='i')m='ी';
+   out+=m;cons=false;
+  }else{out+=x;cons=false}
+ });
+ return out;
 }
-
-function formatDate(value) {
-  if (!value) return "Your wedding date";
-  const d = new Date(value + "T00:00:00");
-  return d.toLocaleDateString(
-    $("languageMode").value === "hi" ? "hi-IN" : "en-IN",
-    {day:"numeric",month:"long",year:"numeric"}
-  );
-}
-
-function formatTime(value) {
-  if (!value) return "";
-  const [h,m] = value.split(":");
-  const d = new Date();
-  d.setHours(Number(h),Number(m));
-  return d.toLocaleTimeString(
-    $("languageMode").value === "hi" ? "hi-IN" : "en-IN",
-    {hour:"numeric",minute:"2-digit"}
-  );
-}
-
-function update() {
-  const hi = $("languageMode").value === "hi";
-  const mix = $("languageMode").value === "mix";
-  const card = $("invitation");
-
-  $("groomPreview").textContent = $("groom").value || (hi ? "दूल्हा" : "Groom");
-  $("bridePreview").textContent = $("bride").value || (hi ? "दुल्हन" : "Bride");
-  $("headingPreview").textContent = $("heading").value || (hi ? "शुभ विवाह" : "Wedding Invitation");
-  $("messagePreview").textContent = $("message").value;
-  $("familyPreview").textContent = $("showFamily").value === "no" ? "" : $("family").value;
-  $("datePreview").textContent = formatDate($("date").value);
-  $("timePreview").textContent = formatTime($("time").value);
-  $("venuePreview").textContent = $("venue").value;
-  $("addressPreview").textContent = $("address").value;
-  $("extraPreview").textContent = $("extra").value;
-  $("rsvpPreview").textContent = $("rsvp").value ? "RSVP: " + $("rsvp").value : "";
-  $("footerPreview").textContent = $("footerText").value;
-  $("ornament").textContent = $("decoration").value;
-  $("bottomOrnament").textContent = $("decoration").value;
-
-  card.classList.toggle("hindi",hi);
-  $("inviteLine").textContent = hi ? "सप्रेम आमंत्रण" : mix ? "सप्रेम आमंत्रण • WITH LOVE" : "TOGETHER WITH LOVE";
-
-  const size = Number($("cardSize").value);
-  card.style.transform = `scale(${size/100})`;
-  card.style.transformOrigin = "center center";
-
-  if ($("showFamily").value === "no") {
-    $("familyPreview").style.display = "none";
-  } else {
-    $("familyPreview").style.display = "block";
-  }
-
-  if ($("photoShape").value === "square") {
-    $("couplePhoto").style.borderRadius = "12px";
-  } else {
-    $("couplePhoto").style.borderRadius = "50%";
-  }
-
-  card.style.setProperty("--paper",$("customBg").value);
-  card.style.setProperty("--ink",$("customInk").value);
-  card.style.setProperty("--accent",$("customAccent").value);
-
-  card.classList.toggle("modern",$("fontStyle").value === "modern");
-  card.classList.toggle("hindi",$("fontStyle").value === "hindi" || hi);
-
-  localStorage.setItem("shaadiStudioDraft", JSON.stringify(getData()));
-}
-
-function getData() {
-  const data = {};
-  fields.forEach(id => data[id] = $(id).value);
-  return data;
-}
-
-function saveDraft() {
-  localStorage.setItem("shaadiStudioDraft",JSON.stringify(getData()));
-  toast("Your design has been saved on this device!");
-}
-
-function loadDraft() {
-  try {
-    const data = JSON.parse(localStorage.getItem("shaadiStudioDraft"));
-    if (!data) return;
-    fields.forEach(id => {
-      if (data[id] !== undefined) $(id).value = data[id];
-    });
-  } catch(e) {}
-}
-
-function resetAll() {
-  if (!confirm("Reset your invitation? Your current changes will be lost.")) return;
-  localStorage.removeItem("shaadiStudioDraft");
-  location.reload();
-}
-
-function downloadCard() {
-  window.print();
-}
-
-function invitationText() {
-  return [
-    $("heading").value,
-    $("message").value,
-    $("groom").value + " & " + $("bride").value,
-    formatDate($("date").value),
-    formatTime($("time").value),
-    $("venue").value,
-    $("address").value,
-    $("extra").value,
-    $("rsvp").value
-  ].filter(Boolean).join("\n");
-}
-
-async function copyInvitation() {
-  try {
-    await navigator.clipboard.writeText(invitationText());
-    toast("Invitation text copied!");
-  } catch(e) {
-    const area = document.createElement("textarea");
-    area.value = invitationText();
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    toast("Invitation text copied!");
-  }
-}
-
-function shareWhatsApp() {
-  const url = "https://wa.me/?text=" + encodeURIComponent(invitationText());
-  window.open(url,"_blank");
-}
-
-function removePhoto() {
-  $("couplePhoto").removeAttribute("src");
-  $("couplePhoto").style.display = "none";
-  $("photoUpload").value = "";
-  toast("Photo removed");
-}
-
-$("photoUpload").addEventListener("change",event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    toast("Please choose an image file.");
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = e => {
-    $("couplePhoto").src = e.target.result;
-    $("couplePhoto").style.display = "block";
-    toast("Photo added!");
-  };
-  reader.readAsDataURL(file);
+document.querySelectorAll('.hi').forEach(el=>{
+ el.addEventListener('input',e=>{
+  if(!$('type').checked||!e.data||!/[\s.,!?]$/.test(e.data))return;
+  const end=el.selectionStart,before=el.value.slice(0,end).replace(/([A-Za-z]+)([\s.,!?])$/,(_,w,s)=>hindi(w)+s);
+  el.value=before+el.value.slice(end);el.setSelectionRange(before.length,before.length);update();
+ });
+ el.addEventListener('blur',()=>{if($('type').checked){el.value=el.value.replace(/[A-Za-z]+/g,hindi);update()}});
 });
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click",() => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    button.classList.add("active");
-    $(button.dataset.tab).classList.add("active");
-  });
+[['#fff8f3','#9d4668','#3d2c3a'],['#f1f5ee','#56734f','#263528'],['#f3effc','#6d55a8','#2e2646'],['#6b0f2b','#f2cd7a','#fff3dc'],['#0f4a37','#e5c77a','#f8f0da'],['#14275a','#e2c47c','#f7efe0'],['#fff6e2','#9a5b12','#4a1d1d'],['#ffe3ea','#a3134a','#4d1830'],['#181316','#e8c77d','#fff0d8'],['#b33a00','#ffe08a','#fff8e8'],['#3d1a5b','#f0c9ff','#fbefff']].forEach(a=>{
+ const b=document.createElement('button');b.className='swatch';b.style.background=`linear-gradient(135deg,${a[0]} 55%,${a[1]} 55%)`;b.setAttribute('aria-label','Colour theme '+a[0]);
+ b.onclick=()=>{[$('bg').value,$('gold').value,$('txt').value]=a;update()};$('themes').append(b);
 });
-
-document.querySelectorAll(".theme").forEach(button => {
-  button.addEventListener("click",() => {
-    document.querySelectorAll(".theme").forEach(t => t.classList.remove("active"));
-    button.classList.add("active");
-    const card = $("invitation");
-    card.classList.remove("royal","rose","midnight","sage","lavender","minimal");
-    card.classList.add(button.dataset.theme);
-
-    const themes = {
-      royal:["#fff2d7","#542a22","#a16b25"],
-      rose:["#fff0f2","#603745","#ad657c"],
-      midnight:["#171c35","#f7e9c7","#e5c477"],
-      sage:["#edf2e7","#344b3d","#718c69"],
-      lavender:["#f0eafa","#45375b","#8972b1"],
-      minimal:["#ffffff","#242424","#8b806f"]
-    };
-    const c = themes[button.dataset.theme];
-    $("customBg").value = c[0];
-    $("customInk").value = c[1];
-    $("customAccent").value = c[2];
-    update();
-  });
+document.querySelectorAll('[data-pic]').forEach(input=>input.onchange=()=>{
+ const f=input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const p=$(input.dataset.pic);p.style.backgroundImage=`url(${r.result})`;p.style.display='block'};r.readAsDataURL(f);
 });
-
-fields.forEach(id => {
-  $(id).addEventListener("input",update);
-  $(id).addEventListener("change",update);
+async function save(kind){
+ const c=$('card'),shadow=c.style.boxShadow;c.style.boxShadow='none';
+ try{
+  await document.fonts.ready;
+  const w=c.offsetWidth*.2646,h=c.offsetHeight*.2646+1;
+  const job=html2pdf().set({filename:'wedding-invitation.pdf',margin:0,image:{type:'jpeg',quality:.98},html2canvas:{scale:3,scrollY:0},jsPDF:{unit:'mm',format:[w,h],orientation:w>h?'l':'p'}}).from(c);
+  if(kind==='pdf')await job.save();
+  else{const canvas=await job.toCanvas().get('canvas'),a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='wedding-invitation.png';a.click()}
+ }catch(e){alert(T[lang].fail)}
+ c.style.boxShadow=shadow;
+}
+function share(){
+ const text=['💍 '+$('heading').value,$('groom').value+' '+T[lang].weds+' '+$('bride').value,$('message').value,...[...$('oEvents').children].map(e=>e.firstChild.textContent+': '+e.lastChild.textContent),$('venue').value,$('extra').value].filter(Boolean).join('\n\n');
+ if(this&&this.copy)return text;
+ open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+function petals(){
+ for(let i=0;i<45;i++){const p=document.createElement('span');p.className='petal';p.textContent=i%2?'❀':'✿';
+  p.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*18}px;animation-duration:${3+Math.random()*4}s;color:${i%3?'#f08a00':'#d81b60'}`;
+  document.body.append(p);setTimeout(()=>p.remove(),7000)}
+}
+function reset(){if(confirm(T[lang].sure)){try{localStorage.removeItem('vivah6')}catch(e){}ids.length=0;location.reload()}}
+for(let i=0;i<24;i++)$('toran').insertAdjacentHTML('beforeend',`<div class="string" style="animation-delay:-${i%5*.6}s">${'●<br>'.repeat(i%2?1:2)}<b>♦</b></div>`);
+Object.assign(T.en,{tStudio:'Invitation',tPlan:'Planner',tHelp:'Help',prog:'Your wedding progress',guests:'Guest list',budget:'Budget',total:'Total budget (₹)',add:'Add',
+ tk:['Fix the date','Book the venue','Set the budget','Make the guest list','Book caterer','Book photographer','Buy outfits and jewellery','Send invitations','Book decorator and music','Confirm guests'],
+ faq:[['How do I make a card?','Open Couple and family, type your names, add dates under Events, then pick a colour.'],['How do I type in Hindi?','Tick the Hindi typing box, write by sound and press space. Use aa for आ. Example: vivaah becomes विवाह.'],['How do I save it?','Use Download PDF or Download image. An internet connection is needed.'],['WhatsApp sends only text?','Yes. Download the image first, then attach it in WhatsApp.'],['Where is my data?','Text and planner lists stay in this browser. Clearing browser data removes them. Photos are not saved.']]});
+Object.assign(T.hi,{tStudio:'निमंत्रण',tPlan:'योजना',tHelp:'सहायता',prog:'शादी की तैयारी',guests:'मेहमान सूची',budget:'बजट',total:'कुल बजट (₹)',add:'जोड़ें',
+ tk:['तारीख तय करें','विवाह स्थल बुक करें','बजट तय करें','मेहमान सूची बनाएँ','कैटरर बुक करें','फ़ोटोग्राफ़र बुक करें','कपड़े और गहने खरीदें','निमंत्रण भेजें','सजावट और संगीत बुक करें','मेहमानों की पुष्टि करें'],
+ faq:[['कार्ड कैसे बनाएँ?','वर-वधू और परिवार खोलकर नाम लिखें, कार्यक्रम में तारीख भरें और रंग चुनें।'],['हिन्दी में कैसे लिखें?','हिन्दी टाइपिंग चुनें, आवाज़ के अनुसार अंग्रेज़ी अक्षर लिखें और स्पेस दबाएँ। जैसे vivaah से विवाह।'],['कार्ड कैसे सेव करें?','PDF या फ़ोटो डाउनलोड दबाएँ। इंटरनेट ज़रूरी है।'],['WhatsApp पर सिर्फ़ लिखा हुआ जाता है?','हाँ। पहले फ़ोटो डाउनलोड करें, फिर WhatsApp में जोड़ें।'],['मेरी जानकारी कहाँ रहती है?','लिखा हुआ और सूचियाँ इसी ब्राउज़र में रहती हैं। फ़ोटो सेव नहीं होतीं।']]});
+let P={done:[],g:[],e:[],total:''};try{P=Object.assign(P,JSON.parse(localStorage.getItem('vivahPlan')))}catch(e){}
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+function list(id,arr,label){
+ $(id).replaceChildren(...arr.map((x,i)=>{const r=el('div'),b=el('button','✕');r.className='line';b.setAttribute('aria-label','Remove');b.onclick=()=>{arr.splice(i,1);draw()};r.append(el('span',label(x)),b);return r}));
+}
+function draw(){
+ const t=T[lang];
+ $('tasks').replaceChildren(...t.tk.map((name,i)=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=!!P.done[i];c.onchange=()=>{P.done[i]=c.checked;draw()};l.append(c,name);return l}));
+ const n=P.done.filter(Boolean).length;$('bar').value=n;$('pct').textContent=n*10+'%';
+ list('gList',P.g,x=>x[0]+' × '+x[1]);
+ $('gTotal').textContent=(lang==='hi'?'कुल मेहमान: ':'Total guests: ')+P.g.reduce((a,x)=>a+x[1],0);
+ list('eList',P.e,x=>x[0]+': ₹'+x[1].toLocaleString('en-IN'));
+ const spent=P.e.reduce((a,x)=>a+x[1],0),left=(+P.total||0)-spent;
+ $('eSum').textContent=(lang==='hi'?'खर्च ₹':'Spent ₹')+spent.toLocaleString('en-IN')+(P.total?(lang==='hi'?' | बाकी ₹':' | Left ₹')+left.toLocaleString('en-IN'):'');
+ $('faq').replaceChildren(...t.faq.map(([q,a])=>{const d=el('details');d.append(el('summary',q),el('p',a));return d}));
+ $('bTotal').value=P.total;
+ try{localStorage.setItem('vivahPlan',JSON.stringify(P))}catch(e){}
+}
+function adder(btn,name,num,arr){$(btn).onclick=()=>{const a=$(name).value.trim(),b=+$(num).value;if(!a||!(b>0))return;arr.push([a,b]);$(name).value='';draw()}}
+adder('gAdd','gName','gNum',P.g);adder('eAdd','eName','eAmt',P.e);
+$('bTotal').onchange=()=>{P.total=$('bTotal').value;draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b});
+ $('count').hidden=$('home').hidden=b.dataset.tab!=='studio';
 });
-
-loadDraft();
+Object.assign(T.en,{goGallery:'Choose a sample card',gTitle:'Pick a card you love',hTitle:'Three easy steps',cTitle:'Tap a ceremony and celebrate',
+ names:['Ivory Rose','Sage Garden','Lavender Dream','Royal Maroon','Marigold Haldi','Midnight Gold','Peach Mehendi','Ocean Blue'],
+ steps:[['🎨','Choose a sample card'],['✍️','Write your names and dates'],['💌','Download and send it']]});
+Object.assign(T.hi,{goGallery:'नमूना कार्ड चुनें',gTitle:'अपना पसंदीदा कार्ड चुनें',hTitle:'तीन आसान कदम',cTitle:'रस्म चुनें और जश्न मनाएँ',
+ names:['गुलाबी हाथीदाँत','हरी बगिया','लैवेंडर सपना','शाही मरून','गेंदा हल्दी','आधी रात सोना','आड़ू मेहंदी','सागर नीला'],
+ steps:[['🎨','नमूना कार्ड चुनें'],['✍️','नाम और तारीख लिखें'],['💌','डाउनलोड करके भेजें']]});
+const S=[['#fff8f3','#9d4668','#3d2c3a','Great Vibes','arch','❀'],['#f1f5ee','#56734f','#263528','Parisienne','arch','❦'],['#f3effc','#6d55a8','#2e2646','Great Vibes','min','✿'],['#6b0f2b','#f2cd7a','#fff3dc','Rozha One','arch','❦'],['#fff1b8','#b35400','#4d2a00','Kalam','square','✿'],['#17132b','#e8c77d','#f8efdc','Cinzel','square','✦'],['#ffe4d6','#a8472f','#4a241b','Parisienne','min','❀'],['#e3f0fa','#1f5f8b','#153449','Playfair Display','square','✦']];
+function home(){
+ const t=T[lang];
+ $('samples').replaceChildren(...S.map(([bg,g,tx,f,shape,dec],i)=>{
+  const b=el('button');b.className='sample '+shape;b.style.cssText=`--b:${bg};--g:${g};--t:${tx};--f:'${f}'`;
+  b.append(el('i',dec),el('span',$('heading').value),el('b',$('groom').value+' & '+$('bride').value),el('span',t.names[i]));
+  b.onclick=()=>{$('bg').value=bg;$('gold').value=g;$('txt').value=tx;$('font').value=f;$('shape').value=shape;$('decor').value=dec;update();petals();$('card').scrollIntoView({block:'center'})};return b}));
+ $('steps').replaceChildren(...t.steps.map(([icon,text])=>{const d=el('div');d.className='step';d.append(el('i',icon),text);return d}));
+ $('party').replaceChildren(...t.ev.map((name,i)=>{const b=el('button',name);b.style.setProperty('--c',['#ffd43b','#8ce99a','#fcc2d7','#ffa8a8','#a5d8ff'][i]);b.onclick=petals;return b}));
+}
+Object.assign(T.en,{guest:'✉️ Open as a guest',tap:'Tap the seal to open',scratch:'Scratch to reveal the date',music:'Music',close:'Close',soon:'Date to be announced'});
+Object.assign(T.hi,{guest:'✉️ मेहमान की तरह खोलें',tap:'खोलने के लिए मुहर दबाएँ',scratch:'तारीख देखने के लिए खुरचें',music:'संगीत',close:'बंद करें',soon:'तारीख जल्द बताई जाएगी'});
+let audio,loop;
+function stopMusic(){clearInterval(loop);if(audio){audio.close();audio=null}}
+function music(){
+ if(audio){stopMusic();return}
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ const notes=[262,294,330,392,440,392,330,294,330,392,523,440,392,330,294,262];let i=0;
+ loop=setInterval(()=>{const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.type='triangle';o.frequency.value=notes[i++%notes.length];
+  g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.12,n+.05);g.gain.exponentialRampToValueAtTime(.001,n+.9);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+1)},430);
+}
+function guest(){
+ const t=T[lang],o=el('div'),tools=el('div'),m=el('button','♫ '+t.music),x=el('button','✕ '+t.close),env=el('button'),hint=el('p',t.tap),inside=el('div');
+ o.id='show';tools.className='tools';env.id='env';env.setAttribute('aria-label',t.tap);env.append(el('span','ॐ'));inside.id='inside';
+ m.onclick=music;x.onclick=()=>{stopMusic();o.remove();document.body.style.overflow=''};
+ tools.append(m,x);o.append(tools,env,hint,inside);document.body.append(o);document.body.style.overflow='hidden';x.focus();
+ env.onclick=()=>{env.classList.add('open');music();setTimeout(()=>{env.remove();hint.textContent=t.scratch;
+  const box=el('div'),c=el('canvas');box.id='scratch';
+  box.append(el('div',$('oEvents').children[0]?[...$('oEvents').children].map(e=>e.firstChild.textContent+': '+e.lastChild.textContent).join(' | '):t.soon),el('div',$('venue').value),c);
+  inside.append(box,$('card').cloneNode(true));petals();
+  c.width=box.offsetWidth;c.height=box.offsetHeight;const p=c.getContext('2d'),gr=p.createLinearGradient(0,0,c.width,c.height);
+  gr.addColorStop(0,'#b8862f');gr.addColorStop(.5,'#ffe9a8');gr.addColorStop(1,'#b8862f');p.fillStyle=gr;p.fillRect(0,0,c.width,c.height);
+  p.globalCompositeOperation='destination-out';
+  c.onpointerdown=c.onpointermove=e=>{if(!e.buttons)return;const r=c.getBoundingClientRect();p.beginPath();p.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);p.fill()};
+  c.tabIndex=0;c.onkeydown=e=>{if(e.key==='Enter')c.remove()};
+ },800)};
+}
+Object.assign(T.en,{sub:'Design your dream wedding invitation. Your story, your colours, your language, ready to share in minutes.',rsvpL:'RSVP contact',status:'WhatsApp Status image',copy:'Copy text',copied:'Copied',fTitle:'Made for your big day',foot:'Made with love for your special moments ✦',
+ feat:[['🌸','Designs you will love'],['अ','Hindi and English'],['✉️','Envelope surprise'],['📱','Status-ready image'],['📝','Guests and budget'],['🎨','Your own colours']]});
+Object.assign(T.hi,{sub:'अपने सपनों का विवाह निमंत्रण बनाइए। आपकी कहानी, आपके रंग, आपकी भाषा।',rsvpL:'RSVP संपर्क',status:'WhatsApp स्टेटस फ़ोटो',copy:'संदेश कॉपी करें',copied:'कॉपी हो गया',fTitle:'आपके खास दिन के लिए',foot:'आपके खास पलों के लिए प्यार से बनाया ✦',
+ feat:[['🌸','मनमोहक डिज़ाइन'],['अ','हिन्दी और अंग्रेज़ी'],['✉️','लिफ़ाफ़े वाला सरप्राइज़'],['📱','स्टेटस के लिए फ़ोटो'],['📝','मेहमान और बजट'],['🎨','अपने रंग']]});
+function copyText(btn){
+ const text=share.call({copy:true});
+ navigator.clipboard.writeText(text).then(()=>{btn.textContent=T[lang].copied;setTimeout(()=>btn.textContent=T[lang].copy,1800)}).catch(()=>prompt(T[lang].copy,text));
+}
+async function status916(){
+ await document.fonts.ready;
+ const c=document.createElement('canvas'),x=c.getContext('2d'),v=id=>$(id).value;c.width=1080;c.height=1920;
+ x.fillStyle=v('bg');x.fillRect(0,0,1080,1920);x.strokeStyle=x.fillStyle=v('gold');x.lineWidth=4;
+ x.beginPath();x.moveTo(60,1860);x.lineTo(60,540);x.arc(540,540,480,Math.PI,0);x.lineTo(1020,1860);x.closePath();x.stroke();x.textAlign='center';
+ const line=(text,y,size,font,color)=>{x.fillStyle=v(color);x.font=`${size}px '${font}','Kalam',serif`;x.fillText(text,540,y,860)};
+ const f=v('font');
+ line(v('decor'),300,90,'serif','gold');line(v('heading'),480,80,'Rozha One','gold');
+ line(v('groom'),730,130,f,'gold');line(T[lang].weds,860,56,'Cormorant Garamond','txt');line(v('bride'),1040,130,f,'gold');
+ [...$('oEvents').children].slice(0,5).forEach((e,i)=>line(e.firstChild.textContent+': '+e.lastChild.textContent,1200+i*70,34,'DM Sans','txt'));
+ line(v('venue'),1600,46,'DM Sans','txt');line($('count').textContent,1720,42,'DM Sans','gold');
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='wedding-status.png';a.click();
+}
+const baseHome=home;
+home=function(){baseHome();$('features').replaceChildren(...T[lang].feat.map(([i,n])=>{const d=el('div');d.className='step';d.append(el('i',i),n);return d}))};
+Object.assign(T.en,{eyebrow:'A little magic for your big day',h1a:'Design your',h1b:'dream',h1c:'wedding invitation.'});
+Object.assign(T.hi,{eyebrow:'आपके खास दिन के लिए थोड़ा सा जादू',h1a:'बनाइए अपने',h1b:'सपनों का',h1c:'विवाह निमंत्रण।'});
+const panes=[...document.querySelectorAll('.editor details')],bar=document.createElement('div');bar.className='tabs';
+const openPane=n=>{panes.forEach((p,i)=>{p.hidden=i!==n;p.open=true});[...bar.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+panes.forEach((p,i)=>{const b=document.createElement('button');b.dataset.t=p.querySelector('summary [data-t], summary[data-t]').dataset.t;b.onclick=()=>openPane(i);bar.append(b)});
+panes[0].before(bar);openPane(0);
+let saved;try{saved=JSON.parse(localStorage.getItem('vivah6'))}catch(e){}
+setLang('en',true);
+if(saved){setLang(saved.lang,true);for(const k in saved.v){if(k==='type')$(k).checked=saved.v[k];else $(k).value=saved.v[k]}}
+document.querySelector('.editor').addEventListener('input',e=>{if(e.target.id==='ready'&&e.target.value)$('message').value=e.target.value;update()});
+$('langBtn').onclick=()=>{setLang(lang==='en'?'hi':'en');draw();home()};
+draw();home();
 update();
 </script>
 </body>

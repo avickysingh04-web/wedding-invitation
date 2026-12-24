@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Card Maker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    background:#100d12;
+    color:#fff;
+    font-family:'Playfair Display',serif;
+}
+
+header {
+    padding:25px;
+    text-align:center;
+    background:#21151d;
+    border-bottom:1px solid #c49b53;
+}
+
+header h1 {
+    color:#e8c77d;
+    font-family:'Cinzel';
+    letter-spacing:3px;
+    font-size:24px;
+}
+
+header p {
+    color:#c6a77b;
+    font-size:13px;
+}
+
+.container {
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:30px;
+    padding:25px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.editor {
+    background:#211a20;
+    padding:22px;
+    border:1px solid #695035;
+    border-radius:12px;
+    height:max-content;
+}
+
+.editor h2 {
+    color:#e8c77d;
+    font-family:'Cinzel';
+    font-size:17px;
+}
+
+label {
+    display:block;
+    color:#e5d1a8;
+    font-size:13px;
+    margin-top:16px;
+}
+
+input,textarea,select {
+    width:100%;
+    padding:11px;
+    margin-top:7px;
+    background:#130f13;
+    color:white;
+    border:1px solid #66513a;
+    border-radius:6px;
+    outline:none;
+}
+
+textarea {resize:vertical;min-height:75px}
+
+input:focus,textarea:focus,select:focus {
+    border-color:#e8c77d;
+}
+
+button {
+    padding:12px 15px;
+    border:none;
+    border-radius:6px;
+    background:#d5ad68;
+    color:#1b1110;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:15px;
+    transition:.3s;
+}
+
+button:hover {background:#f5d99d;transform:translateY(-2px)}
+
+.actions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.actions button {margin:0}
+
+.preview-area {
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:15px;
+    min-width:0;
+}
+
+#card {
+    width:100%;
+    max-width:540px;
+    min-height:750px;
+    padding:48px 30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    color:#f7e8c5;
+    background:
+      radial-gradient(ellipse at center,#653043,#260e20 75%);
+    border:8px double #d8b66c;
+    outline:1px solid #d8b66c;
+    outline-offset:-17px;
+    box-shadow:0 0 45px #000;
+}
+
+#card:before,#card:after {
+    content:"✦ ❀ ✦";
+    position:absolute;
+    color:#e8c77d;
+    font-size:27px;
+    left:0;
+    right:0;
+}
+
+#card:before {top:18px}
+#card:after {bottom:18px}
+
+#card .top {
+    font-family:'Cinzel';
+    letter-spacing:4px;
+    font-size:12px;
+    color:#e8c77d;
+    margin-top:20px;
+}
+
+#card h2 {
+    font-family:'Great Vibes';
+    color:#f4d58f;
+    font-weight:normal;
+    font-size:65px;
+    margin:22px 0;
+}
+
+#card .couple {
+    font-family:'Great Vibes';
+    font-size:53px;
+    color:#f5d58b;
+    line-height:1.3;
+}
+
+#card .amp {
+    font-family:'Great Vibes';
+    font-size:44px;
+    color:#fff;
+    margin:8px;
+}
+
+#card .message {
+    font-style:italic;
+    line-height:1.9;
+    margin:20px auto;
+    max-width:380px;
+    font-size:15px;
+}
+
+#card .divider {
+    color:#e8c77d;
+    font-size:24px;
+    margin:15px;
+}
+
+#card .event {
+    line-height:2;
+    font-size:15px;
+    color:#f7e8c5;
+}
+
+#card .event strong {
+    color:#edca81;
+    font-family:'Cinzel';
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.photo {
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    border:3px solid #e8c77d;
+    object-fit:cover;
+    margin:8px;
+    display:none;
+}
+
+.photo-row {
+    display:flex;
+    justify-content:center;
+}
+
+#card .footer {
+    font-family:'Cinzel';
+    color:#e8c77d;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:30px;
+}
+
+.themes {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.theme {
+    width:35px;
+    height:35px;
+    border:2px solid white;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+@media(max-width:850px) {
+    .container {grid-template-columns:1fr}
+    #card {max-width:540px}
+}
+
+@media(max-width:480px) {
+    .container {padding:12px}
+    #card {padding:45px 23px;min-height:680px}
+    #card h2 {font-size:53px}
+    #card .couple {font-size:43px}
+}
+
+@media print {
+    body {background:white}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ROYAL WEDDING STUDIO</h1>
+<p>CREATE YOUR DREAM WEDDING INVITATION</p>
+</header>
+
+<div class="container">
+
+<div class="editor">
+
+<h2>✦ Invitation Details</h2>
+
+<label>Groom's Name</label>
+<input id="groom" value="Rahul" oninput="updateCard()">
+
+<label>Bride's Name</label>
+<input id="bride" value="Priya" oninput="updateCard()">
+
+<label>Wedding Date</label>
+<input type="date" id="date" onchange="updateCard()">
+
+<label>Wedding Time</label>
+<input type="time" id="time" onchange="updateCard()">
+
+<label>Wedding Venue</label>
+<input id="venue" value="Royal Palace, Varanasi" oninput="updateCard()">
+
+<label>Groom's Family</label>
+<input id="gfamily" placeholder="Family name" oninput="updateCard()">
+
+<label>Bride's Family</label>
+<input id="bfamily" placeholder="Family name" oninput="updateCard()">
+
+<label>Invitation Message</label>
+<textarea id="message" oninput="updateCard()">Together with our families, we invite you to celebrate the beginning of our forever.</textarea>
+
+<label>Upload Groom Photo</label>
+<input type="file" accept="image/*" onchange="uploadPhoto(event,'gphoto')">
+
+<label>Upload Bride Photo</label>
+<input type="file" accept="image/*" onchange="uploadPhoto(event,'bphoto')">
+
+<h2>✦ Design Settings</h2>
+
+<label>Select Theme</label>
+<select id="theme" onchange="changeTheme()">
+<option value="royal">Royal Burgundy</option>
+<option value="green">Emerald Green</option>
+<option value="pink">Romantic Pink</option>
+<option value="blue">Royal Blue</option>
+<option value="black">Black & Gold</option>
+</select>
+
+<label>Invitation Style</label>
+<select id="style" onchange="changeStyle()">
+<option value="classic">Classic Royal</option>
+<option value="modern">Modern Minimal</option>
+<option value="floral">Floral Romance</option>
+</select>
+
+<label>Personalized Heading</label>
+<input id="heading" value="Wedding Invitation" oninput="updateCard()">
+
+<label>Show Couple Photos</label>
+<select id="showPhotos" onchange="updateCard()">
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+
+<label>Custom Background Image URL</label>
+<input id="bg" placeholder="Paste image URL" oninput="changeBackground()">
+
+<h2>✦ Countdown</h2>
+<p id="countdown" style="color:#e8c77d;font-size:13px">Set your wedding date</p>
+
+<div class="actions">
+<button onclick="downloadPDF()">⬇ Download PDF</button>
+<button onclick="window.print()">🖨 Print</button>
+<button onclick="shareWhatsApp()">WhatsApp</button>
+<button onclick="resetCard()">Reset</button>
+</div>
+
+</div>
+
+<div class="preview-area">
+
+<div id="card">
+
+<div class="top">✦ YOU ARE CORDIALLY INVITED ✦</div>
+
+<h2 id="outHeading">Wedding Invitation</h2>
+
+<div class="photo-row">
+<img id="gphoto" class="photo">
+<img id="bphoto" class="photo">
+</div>
+
+<p style="font-size:13px;letter-spacing:2px">
+TO CELEBRATE THE UNION OF
+</p>
+
+<div class="couple">
+<span id="outGroom">Rahul</span>
+<div class="amp">&</div>
+<span id="outBride">Priya</span>
+</div>
+
+<div class="divider">❦ ✦ ❦</div>
+
+<p class="message" id="outMessage">
+Together with our families, we invite you to celebrate the beginning of our forever.
+</p>
+
+<div class="event">
+<strong>FAMILY BLESSINGS</strong>
+<p id="outFamilies">With love from both families</p>
+</div>
+
+<div class="divider">✧ ❀ ✧</div>
+
+<div class="event">
+<strong>WEDDING DATE</strong>
+<p id="outDate">Date to be announced</p>
+
+<strong>TIME</strong>
+<p id="outTime">Time to be announced</p>
+
+<strong>VENUE</strong>
+<p id="outVenue">Royal Palace, Varanasi</p>
+</div>
+
+<div class="footer">
+WITH LOVE & BLESSINGS
+<br><br>
+WE LOOK FORWARD TO CELEBRATING WITH YOU
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function updateCard() {
+
+$("outGroom").textContent = $("groom").value || "Groom";
+$("outBride").textContent = $("bride").value || "Bride";
+$("outHeading").textContent = $("heading").value || "Wedding Invitation";
+$("outMessage").textContent = $("message").value;
+
+$("outVenue").textContent = $("venue").value || "Venue to be announced";
+
+$("outFamilies").textContent =
+($("gfamily").value || "Groom's Family") +
+" & " +
+($("bfamily").value || "Bride's Family");
+
+if($("date").value) {
+const d = new Date($("date").value + "T00:00:00");
+$("outDate").textContent = d.toLocaleDateString("en-IN", {
+day:"numeric",month:"long",year:"numeric"
+});
+} else {
+$("outDate").textContent = "Date to be announced";
+}
+
+if($("time").value) {
+const [h,m] = $("time").value.split(":");
+const d = new Date();
+d.setHours(+h,+m);
+$("outTime").textContent = d.toLocaleTimeString("en-IN",{
+hour:"numeric",minute:"2-digit"
+});
+} else {
+$("outTime").textContent = "Time to be announced";
+}
+
+const show = $("showPhotos").value === "yes";
+
+["gphoto","bphoto"].forEach(id => {
+$(id).style.display = show && $(id).src &&
+$(id).src !== location.href ? "block" : "none";
+});
+
+updateCountdown();
+}
+
+function uploadPhoto(event,id) {
+const file = event.target.files[0];
+if(!file) return;
+if(!file.type.startsWith("image/")) {
+alert("Please choose an image file.");
+return;
+}
+const reader = new FileReader();
+reader.onload = e => {
+$(id).src = e.target.result;
+updateCard();
+};
+reader.readAsDataURL(file);
+}
+
+const themes = {
+royal:["#653043","#260e20","#d8b66c"],
+green:["#164b3b","#082c23","#c9b66b"],
+pink:["#a94e70","#4b1d35","#f1c6c8"],
+blue:["#233e70","#0c1a38","#d9c27c"],
+black:["#33302b","#080808","#e7c477"]
+};
+
+function changeTheme() {
+const colors = themes[$("theme").value];
+$("card").style.background =
+`radial-gradient(ellipse at center,${colors[0]},${colors[1]} 75%)`;
+$("card").style.borderColor = colors[2];
+$("card").style.outlineColor = colors[2];
+
+document.querySelectorAll("#card h2,#card .couple,#card .amp,#card .top,#card .divider,#card .footer").forEach(el=>{
+el.style.color = colors[2];
+});
+}
+
+function changeStyle() {
+const style = $("style").value;
+$("card").style.borderStyle =
+style === "modern" ? "solid" :
+style === "floral" ? "double" : "double";
+
+if(style === "modern") {
+$("card").style.outline = "none";
+} else {
+$("card").style.outline = "1px solid #d8b66c";
+}
+}
+
+function changeBackground() {
+const url = $("bg").value.trim();
+if(!url) {
+changeTheme();
+return;
+}
+try {
+const parsed = new URL(url);
+if(!["http:","https:"].includes(parsed.protocol)) throw new Error();
+$("card").style.background =
+`linear-gradient(#190e15a0,#190e15a0),url("${url}") center/cover`;
+} catch {
+$("card").style.background =
+`radial-gradient(ellipse at center,#653043,#260e20 75%)`;
+}
+}
+
+function updateCountdown() {
+if(!$("date").value) {
+$("countdown").textContent = "Set your wedding date";
+return;
+}
+
+const target = new Date($("date").value + "T" +
+($("time").value || "00:00") + ":00").getTime();
+
+const diff = target - Date.now();
+
+if(diff <= 0) {
+$("countdown").textContent = "The celebration has begun! ❤️";
+return;
+}
+
+const days = Math.floor(diff/86400000);
+const hours = Math.floor(diff/3600000)%24;
+const mins = Math.floor(diff/60000)%60;
+
+$("countdown").textContent =
+`${days} Days • ${hours} Hours • ${mins} Minutes Remaining`;
+}
+
+function downloadPDF() {
+const card = $("card");
+html2pdf().set({
+margin:0,
+filename:"Royal-Wedding-Invitation.pdf",
+image:{type:"jpeg",quality:0.98},
+html2canvas:{scale:3,useCORS:true,backgroundColor:null},
+jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+}).from(card).save();
+}
+
+function shareWhatsApp() {
+const text =
+`💍 Wedding Invitation\n\n${$("groom").value} & ${$("bride").value}\n\nDate: ${$("outDate").textContent}\nTime: ${$("outTime").textContent}\nVenue: ${$("venue").value}\n\n${$("message").value}`;
+
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+
+function resetCard() {
+if(!confirm("Reset all invitation details?")) return;
+location.reload();
+}
+
+updateCard();
+changeTheme();
+setInterval(updateCountdown,60000);
+
+</script>
+</body>
+</html>
